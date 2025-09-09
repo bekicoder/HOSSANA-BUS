@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+   <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+<main class="h-screen w-screen bg-[url('/assets/Cars/transport.jpg')]  bg-no-repeat bg-cover bg-center   ">
+  
+      
+  <div class="h-full w-full bg-zinc-900/40 text-white flex flex-col text-center items-center justify-center p-7 lg:p-72 md:p-64">
+    <!--humbergur-->
+    
+    <div class="absolute top-0 flex flex-row bg-orange-500  w-screen h-12 justify-between z-20 items-center ">
+      
+
+    <h1 class="text-4xl font-bold ml-2 ">Hossana Bus</h1>
+        
+      <svg
+        width="40"
+        height="40"
+        viewBox="-20 -20 40 40"
+   class="lg:hidden mr-3  ml-auto"
+
+        id="humbergur"
+        >
+        <!-- Open Icon -->
+        <path
+          d="M -9 0 L 10 0 M -9 -7 L 10 -7 M -9 7 L 10 7"
+          stroke="white"
+          id="open"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          ></path>
+
+        <!-- Close Icon -->
+        <path
+          d="M -8 -7 L 8 7 M 8 -7 L -8 7"
+          id="close"
+          stroke="white"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          class="hidden"
+          ></path>
+      </svg>
+      
+    <ul id="offcanvas" class=" items-start hidden  lg:flex absolute top-[100%] hidde bg-white lg:top-0 w-[80%] lg:w-[78%] lg:text-white lg:items-center right-0 h-screen  lg:bg-transparent lg:h-full text-[20px] font-bold text-black z-10 flex lg:flex-row flex-col gap-5 pl-7 pt-22 lg:flex-row min-h-full lg:p-0 lg:justify-between ">
+
+        
+  <a href="/acounts.html"><li>Create Acount <span class="border-1 border-dashed text-[16px] text-amber-300">Discount</span></li></a>
+  <a href="#home"><li>Home</li></a>
+  <a href="#buy-ticket"><li>Buy Ticket</li></a>
+  <a href="#about"><li>About</li></a>
+  <a href="#clients"><li>Clients</li></a>
+  <a href="#blog"><li>Blog</li></a>
+  <a href="#location"><li>Location</li></a>
+  <a href="#send-feedback"><li>Feedback</li></a>
+  <a href="/coments.html?owner=boss"><li>Comments</li></a>
+    </ul>
+    
+    
+    
+      </div>
+
+    
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold">Ride Fast. Arrive Happy.</h1>
+    <p id="wellcome" class="mt-10 text-[22px] md:text-2xl">From doorstep to destination, we make sure your deliveries reach safely and on time. Experience fast, dependable transport you can trust.</p>
+    <div class="relative  mt-4 w-full  md:w-[80%] h-20 ">
+ <div class="clicksearch text-center flex flex-col justify-center absolute right-0 h-full w-14 md:w-20">
+    <i class="fas fa-search    searchbtn"></i>
+ </div>    
+ <input id="search" type="text" required placeholder="Search service provider"
+    class="w-full  h-20 border-2 border-orange-500 border rounded-l-full rounded-r-full"
+    >
+    <ul id="suggestions" class="absolute w-full bg-orange-500 p-4 rounded top-[105%] text-white list-none text-start text-[20px] z-50 hidden">
+
+
+    </ul>
+ </div>
+  </div>
+</main>
+
+<section id="buy-ticket" id="" class="flex flex-row justify-center relative m-7 h-96 ">
+  <form class=" translate-y-32.opacity-0 animate  translate-y-32  opacity-0 h-[455px] w-full md:w-[60%] mx-auto -mt-16 rounded-3xl bg-zinc-100 border-[1px] flex flex-col justify-between items-center pt-4 space-y-4 z-0" action="/Boss/orders" method="post">
+    <h1 class="text-4xl md:text-6xl font-bold m-0">Bus ticket</h1>
+
+
+    <!-- From & To -->
+    <input class="border rounded px-3 py-2 w-11/12 md:w-3/4" type="text" name="from" placeholder="From" required>
+    <input  class="border rounded px-3 py-2 w-11/12 md:w-3/4" type="text" name="to" placeholder="To" required>
+
+    <!-- Date Input -->
+<div class="relative w-11/12 md:w-3/4">
+  <input 
+    type="date" 
+    id="travel-date" 
+    name="date"
+    required
+    class="peer border rounded px-3 py-2 w-full"
+  />
+
+  <!-- 👇 label shows when input is empty -->
+  <label 
+    for="travel-date" 
+    class="absolute left-3 top-3 text-neutral-500 text-sm
+           peer-valid:hidden peer-placeholder-shown:block">
+    Travel Date
+  </label>
+
+</div>
+<div class="w-11/12 md:w-3/4 flex flex-row justify-between mx-4">
+  <div class="flex flex-col md:flex-row md:space-x-3 text-center">
+    <input type="radio" name="travel_time" value="3:00:00">
+    <strong>3:00:00</strong>
+    </div>
+  <div class="flex flex-col md:flex-row md:space-x-3 text-center">
+    <input type="radio" name="travel_time" value="6:00:00">
+    <strong>6:00:00</strong>
+    </div>
+  <div class="flex flex-col md:flex-row md:space-x-3 text-center">
+    <input type="radio" name="travel_time" value="9:00:00">
+    <strong>9:00:00</strong>
+    </div>
+</div>
+    <!-- Name & Phone -->
+    <input class="border rounded px-3 py-2 w-11/12 md:w-3/4" type="text" name="full_name" placeholder="Full Name" required>
+    <input class="border rounded px-3 py-2 w-11/12 md:w-3/4" type="text" name="phone" placeholder="Phone Number" required>
+
+    <!-- Submit Button -->
+    <button type="submit" class="w-48 h-12 bg-orange-500 text-white text-3xl rounded-2xl font-bold mb-7">
+      Go
+    </button>
+  </form>
+</section>
+
+<!--number counter -->
+
+<section id="about" class=" w-screen grid gap-10 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-between items-center flex-wrap">
+<div class="min-h-52 md:min-h-48 flex flex-col  justify-center items-center text-center"> 
+<h1 class=" counter text-8xl min-[768px]:text-6xl  text-orange-500 font-bold ">10+</h1>
+<h1 class="text-3xl font-bold">
+  Year Experienced
+</h1></div>
+<div class="md:min-h-48 min-h-52 flex flex-col  justify-center items-center text-center"> 
+<h1 class="counter text-8xl min-[768px]:text-6xl  text-orange-500 font-bold ">1,190+</h1>
+<h1 class="text-3xl font-bold">
+  Total cars
+</h1></div>
+<div class="md:min-h-48 min-h-52 flex flex-col  justify-center items-center text-center"> 
+<h1 class="counter text-8xl  min-[768px]:text-6xl  text-orange-500 font-bold ">2,578+</h1>
+<h1 class="text-3xl font-bold">
+  Happy customers
+</h1></div>
+<div class="md:min-h-48 min-h-52 flex flex-col  justify-center items-center"> 
+<h1 class="counter text-8xl min-[768px]:text-6xl  text-orange-500 font-bold text-center">178+</h1>
+<h1 class="text-3xl font-bold">
+  Total Branches
+</h1></div>
+
+
+</section>
+
+<!--coursel-->
+<div id="clients" class="w-screen text-center animate  translate-y-32  opacity-0">
+<h1 class="text-5xl my-20 font-black">Happy Clients</h1>
+</div>
+<div class="swiper  animate  translate-y-32  opacity-0  w-screen">
+  <div class="swiper-wrapper rounded-2xl h-96 mb-14">
+    
+    <div class="swiper-slide  text-center bg-amber-300 rounded-3xl">
+      <img src="/assets/reviewers/Hind-reviwer.jpg" class="w-56 rounded-full self-center">
+      
+        <p class="p-10 pb-0">
+“I was nervous about ordering online, but this website made it simple and stress-free. Payment was secure, steps were clear, and I received my ticket instantly.”
+
+        </p>
+      <strong class="my-5">Anderson Rabmi</strong>
+    </div>
+    <div class="swiper-slide   bg-amber-300 flex flex-col items-center text-center rounded-3xl">
+      <img src="../assets/reviewers/reviewer2.jpg" class="w-56 rounded-full">
+      
+        <p class="p-10 pb-0">
+“This website is a game-changer! Ordering my ticket was quick and hassle-free, and the support team answered my questions promptly and clearly.”
+        </p>
+       <strong class="my-5">James stiv</strong>     
+    </div>
+    <div class="swiper-slide   bg-amber-300 flex flex-col items-center text-center rounded-3xl">
+      <img src="../assets/reviewers/reviewer3.jpg" class="w-56 rounded-full">
+      
+        <p class="p-10 pb-0">
+“Fantastic service! The site is user-friendly and professional. I got confirmation immediately, and the entire process saved me time and worry.”
+        </p>
+      <strong class="my-5">Angela yu</strong>      
+    </div>
+    <div class="swiper-slide   bg-amber-300 flex flex-col items-center text-center h-96 rounded-3xl">
+      <img src="../assets/reviewers/Reviewer-women (1).jpg" class="w-56 rounded-full">
+      
+        <p class="p-10 pb-0">
+“From start to finish, the process was smooth and seamless. Instructions were easy, checkout was fast, and I received a detailed confirmation right away.”
+        </p>
+           <strong class="my-5">Maria Deso</strong> 
+    </div>
+    <div class="swiper-slide   bg-amber-300 flex flex-col items-center text-center rounded-3xl">
+      <img src="../assets/reviewers/funny.jpg" class="w-56 rounded-full">
+      
+        <p class="p-10 pb-0">
+“I love how convenient this service is. I ordered my ticket from home in minutes, felt secure, and received a thorough confirmation immediately.”
+
+        </p>
+            <strong class="my-5">Wade Warren</strong>
+    </div>
+  </div>
+<div class="swiper-pagination"></div>
+</div>
+
+<!--Recent Blogs-->
+<div id="blog" class="animate  translate-y-32  opacity-0 w-screen text-center">
+<h1 class="text-5xl my-20 font-black">Recent Blog</h1>
+</div>
+
+<section >
+    <div class="grid grid-cols-1 md:grid-cols-2 place-items-center  w-screen">
+  <!-- Blogs 1-->
+ <div class="animate  translate-y-32  opacity-0 border-[1px] border-gray-500 h-[500px]  m-3 rounded-3xl p-4 flex flex-col max-w-[500px]">
+<img src="../assets/Blogs/community.jpg" class="rounded-2xl w-full">
+<h1 class="text-2xl mt-2 font-bold"> Travel Together, Connect Always.</h1><br>
+<p class="md:text-[19px]">Join us for journeys that bring people closer—share stories, make friends, and enjoy every ride together, turning every trip into a memorable experience.</p>
+</div>
+  <!--Blogs 2-->
+  
+
+  <div class="animate  translate-y-32  opacity-0 border-[1px] border-gray-500 h-[500px] rounded-3xl m-3 p-4 max-w-[500px]">
+    
+  <div class="grid grid-cols-2 rounded-2xl w-full overflow-clip">
+    <img src="../assets/Blogs/Route1.jpg">
+    <img src="../assets/Blogs/Route2.jpg">
+  
+  
+    <img src="../assets/Blogs/Route3.jpg">
+    <img src="../assets/Blogs/Route4.jpg"></div>  
+    
+ 
+<h1 class="text-2xl mt-2 font-bold">Top Scenic Bus Routes You Must Try</h1><br>
+<p class="md:text-[19px]">Discover breathtaking views, hidden gems, and unforgettable experiences—explore the top scenic bus routes that every traveler must try for a journey to remember.</p>
+  </div>
+  </div>
+  <!--Blogs 3-->
+ 
+    <div class="grid grid-cols-1 md:grid-cols-2 place-items-center  w-screen">
+    
+   <div class="animate  translate-y-32  opacity-0 border-[1px] border-gray-500 h-[500px] m-3 rounded-3xl p-4 flex flex-col max-w-[500px]">
+<img src="../assets/Blogs/stress.png" class="rounded-2xl w-full">
+<h1 class="text-2xl mt-2 font-bold"> Travel Together, Connect Always.</h1><br>
+<p class="md:text-[19px]">From smart booking tips to onboard comfort, learn simple ways to make your bus journeys smooth, enjoyable, and completely stress-free.</p>
+</div>
+  <!--Blogs 4-->
+   <div class="animate  translate-y-32  opacity-0 border-[1px] border-gray-500 h-[500px] m-3 rounded-3xl p-4 flex flex-col max-w-[500px]">
+<img src="../assets/Blogs/feedback.png" class="rounded-2xl w-full">
+<h1 class="text-2xl mt-2 font-bold"> Tell Us What You Think!</h1><br>
+<p class="md:text-[19px]">We value your voice! Send us your thoughts, ideas, or suggestions and help us create even better journeys for you and every passenger.
+</p>
+</div>
+  </div>
+</section>
+
+<!-- live map -->
+
+<div id="location" class="animate  translate-y-32  opacity-0 w-screen text-center">
+<h1 id="city" class="text-5xl my-20 font-black">Your Current location</h1>
+</div>
+
+<div class="animate  translate-y-32  opacity-0 p-7 w-screen ">
+  
+<div id="map" class="w-full md:h-[500px] h-[400px] border-2 border-black rounded-3xl"></div>
+</div>
+
+<!--formm submit-->
+
+<div id="send-feedback" class="animate  translate-y-32  opacity-0 w-screen text-center">
+<h1 id="city" class="text-5xl my-20 font-black font-serif">Send feedback</h1>
+</div>
+  <form action="/boss/comments" method="post" class="animate  translate-y-32  opacity-0 message w-screen flex flex-col">
+<div class="grid grid-cols-1 md:grid-cols-2 message">
+     <input type="text" name="FristName" placeholder="Frist Name" required> 
+   <input type="text" name="lastName" placeholder="Last Name" required> 
+   <input type="number" name="phone" placeholder="Phone number" required> 
+   <input type="email" name="email" placeholder="..@Example.com" required> 
+</div>
+<textarea maxlength="300"
+name="message"
+placeholder="Write message"></textarea>
+<button type="submit" class="bg-amber-300 text-4xl font-serif mt-2 border-none w-72 mx-auto mb-10 font-bold text-white rounded h-14">Send</button>
+  </form>
+ 
+  <div class="w-screen text-center">
+<h1 id="city" class="text-4xl md:text-7xl xl my-20 text-gray-900 font-bold mb-20">Happy journey</h1>
+</div>
+<!--footer-->
+<footer class=" h-[600px] w-screen bg-gray-950 text-white text-center grid grid-cols-1 md:grid-cols-2 content-center">
+  <div class="mb-10 md:mt-0">
+    
+    <h1 class="text-3xl font-bold">Contact us</h1>
+    <h1 >(+251)936455867</h1>
+    <h1 >(+251)703808042</h1>
+    <h1 >Blog</h1>
+    <h1 >Help Center</h1>
+    <h1 >Login</h1>
+    <h1 >Privacy & policy</h1>
+    <h1 >Careers</h1>
+    <h1 >community</h1>
+  </div>
+ 
+  <div>
+    
+    <h1 class="text-3xl font-bold">Social medias</h1>
+    <h1 >Instagram</h1>
+    <h1 >Twitter</h1>
+    <h1 >Pinterest</h1>
+    <h1 >Facebook</h1>
+    <h1 >LinkedIn</h1>
+  </div>
+  
+
+    
+  
+</footer>
+<p class=" w-screen bg-gray-950 text-white text-center grid h-32 flex flex-row  justify-center items-center">
+  © 2025 Adobe Inc. All rights reserved.</p>
+
+
+<!--coursel script-->
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script src="coursel.js"></script>
+
+
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+<script src="map.js"></script>
+
+<!--date bvalidation-->
+
+<script>
+
+  const today = new Date().toISOString().split("T")[0]; // gets YYYY-MM-DD
+document.getElementById("travel-date").setAttribute("min", today);
+
+</script>
+
+
+</body>
+</html>

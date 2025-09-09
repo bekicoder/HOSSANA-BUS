@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  <style>
+    .redLikei {
+      color: red;
+    }
+  </style>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<a href="javascript:history.back()" class="text-orange-500 text-2xl font-bold mt-7 block ml-7">&larr;Go Back</a>
+<div class="w-screen grid grid-cols-1 md:grid-cols-2" id="comments_container">
+  
+  
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search)
+const paramsObj=Object.fromEntries(params.entries())
+const comment_owner=paramsObj.owner
+
+
+//
+async function loadComments(){
+  const response= await fetch(`/see_comment_of/${comment_owner}`) 
+  const comments=await response.json()
+  const container=document.getElementById('comments_container')
+  container.textContent=''
+  comments.forEach((comment)=>{
+  let div=document.createElement('div') 
+  let holder=document.createElement('div') 
+  let header=document.createElement('header') 
+  let img=document.createElement('img') 
+  let i=document.createElement('i') 
+  let strong=document.createElement('strong') 
+  let likecount=document.createElement('strong') 
+  let p=document.createElement('p') 
+ p.className="overflow-scroll"
+  p.textContent=comment.message
+  header.className="w-full flex flex-row justify-between bg-amber-00 border-b-[1px] border-b-black items-end"
+  div.className="max-w-screen border border-gray-700 mt-10 rounded-2xl m-3  parent "
+  p.className="m-4"
+  img.className="max-w-20 rounded-full"
+  img.src='../assets/avatars/Bavatar2.jpg'
+  i.className='far fa-heart  text-black   text-4xl ml-auto  likei my-auto'
+  i.setAttribute('data-id',comment_owner+'_'+comment.id)
+  holder.className="ml-auto flex flex-col h-full justify-between items-center mr-3"
+  strong.textContent=comment.firstName+" "+comment.lastName
+  likecount.textContent=comment.like
+  likecount.className=""
+  const color=comment_owner+'_'+comment.id
+ const iscolored = localStorage.getItem(color)
+  if(iscolored){
+  i.className='fas fa-heart  text-black redLikei  text-4xl ml-auto  likei'
+}
+  header.appendChild(img)
+  header.appendChild(strong)
+  header.appendChild(holder)
+  holder.appendChild(i)
+  holder.appendChild(likecount)
+  div.appendChild(header)
+  div.appendChild(p)
+  container.appendChild(div)
+  
+ i.addEventListener('click', ()=> {
+i.classList.toggle('redLikei')
+i.classList.toggle('fas')
+i.classList.toggle('far')
+const id = i.dataset.id
+const isliked = localStorage.getItem(id)
+if (!isliked) {
+localStorage.setItem(id, 'liked')
+fetch('/liked', {
+  method:'post',
+  headers:{ 'Content-Type':'application/json' },
+  body:JSON.stringify({
+    id: comment.id,
+    orgname: comment_owner,   // 👈 add this
+    status: 'true'
+  })
+})
+location.reload()
+} else {
+localStorage.removeItem(id)
+fetch('/liked', {
+  method:'post',
+  headers:{ 'Content-Type':'application/json' },
+  body:JSON.stringify({
+    id: comment.id,
+    orgname: comment_owner,   // 👈 add this
+    status:'false'
+  })
+})
+location.reload()
+}
+
+
+})
+
+
+  })
+  }
+  loadComments()
+</script>
+</body>
+</html>
+
