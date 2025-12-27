@@ -58,7 +58,7 @@ if (navigator.geolocation) {
     map.setView([lat, lng], 16);
 
     // Display city in div
-    document.getElementById("city").innerText = "Current city: " + city;
+    document.getElementById("city").innerText = "CURRENT CITY: " + city;
   }, err => {
     console.error("Geolocation error:", err);
     document.getElementById("city").innerText = "Unable to get location";

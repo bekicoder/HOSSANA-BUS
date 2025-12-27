@@ -55,7 +55,7 @@ async function loadComments(){
   i.className='far fa-heart  text-black   text-4xl ml-auto  likei my-auto'
   i.setAttribute('data-id',comment_owner+'_'+comment.id)
   holder.className="ml-auto flex flex-col h-full justify-between items-center mr-3"
-  strong.textContent=comment.firstName+" "+comment.lastName
+  strong.textContent=comment.firstname+" "+comment.lastname
   likecount.textContent=comment.like
   likecount.className=""
   const color=comment_owner+'_'+comment.id

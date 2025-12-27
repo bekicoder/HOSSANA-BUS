@@ -61,7 +61,7 @@
         
   <a href="/acounts.html"><li>Create Acount <span class="border-1 border-dashed text-[16px] text-amber-300">Discount</span></li></a>
   <a href="#home"><li>Home</li></a>
-  <a href="#buy-ticket"><li>Buy Ticket</li></a>
+  <a href="#buy-ticket"  class="lg:hidden"><li>Buy Ticket</li></a>
   <a href="#about"><li>About</li></a>
   <a href="#clients"><li>Clients</li></a>
   <a href="#blog"><li>Blog</li></a>
@@ -76,18 +76,15 @@
 
     
     <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold">Ride Fast. Arrive Happy.</h1>
-    <p id="wellcome" class="mt-10 text-[22px] md:text-2xl">From doorstep to destination, we make sure your deliveries reach safely and on time. Experience fast, dependable transport you can trust.</p>
-    <div class="relative  mt-4 w-full  md:w-[80%] h-20 ">
+    <p id="wellcome" class="mt-10 text-[22px] md:text-2xl">Experience fast, dependable transport you can trust.</p>
+    <div class="relative  mt-7 w-full  md:w-[80%] h-20">
  <div class="clicksearch text-center flex flex-col justify-center absolute right-0 h-full w-14 md:w-20">
     <i class="fas fa-search    searchbtn"></i>
  </div>    
  <input id="search" type="text" required placeholder="Search service provider"
-    class="w-full  h-20 border-2 border-orange-500 border rounded-l-full rounded-r-full"
+    class="w-full p-4 border-2 border-orange-500 border rounded-l-full rounded-r-full"
     >
-    <ul id="suggestions" class="absolute w-full bg-orange-500 p-4 rounded top-[105%] text-white list-none text-start text-[20px] z-50 hidden">
-
-
-    </ul>
+    <ul id="suggestions" class="absolute w-full bg-orange-500 p-4 rounded top-[105%] text-white list-none text-start text-[20px] z-50 hidden"></ul>
  </div>
   </div>
 </main>
@@ -111,13 +108,8 @@
     class="peer border rounded px-3 py-2 w-full"
   />
 
-  <!-- 👇 label shows when input is empty -->
-  <label 
-    for="travel-date" 
-    class="absolute left-3 top-3 text-neutral-500 text-sm
-           peer-valid:hidden peer-placeholder-shown:block">
-    Travel Date
-  </label>
+ 
+ 
 
 </div>
 <div class="w-11/12 md:w-3/4 flex flex-row justify-between mx-4">
@@ -281,9 +273,9 @@
 <h1 id="city" class="text-5xl my-20 font-black">Your Current location</h1>
 </div>
 
-<div class="animate  translate-y-32  opacity-0 p-7 w-screen ">
+<div class="animate  translate-y-32  opacity-0 p-7 w-screen flex flex-row justify-center">
   
-<div id="map" class="w-full md:h-[500px] h-[400px] border-2 border-black rounded-3xl"></div>
+<div id="map" class="w-full max-w-2xl h-[400px] border-2 border-black rounded-3xl"></div>
 </div>
 
 <!--formm submit-->
@@ -308,47 +300,85 @@ placeholder="Write message"></textarea>
 <h1 id="city" class="text-4xl md:text-7xl xl my-20 text-gray-900 font-bold mb-20">Happy journey</h1>
 </div>
 <!--footer-->
-<footer class=" h-[600px] w-screen bg-gray-950 text-white text-center grid grid-cols-1 md:grid-cols-2 content-center">
-  <div class="mb-10 md:mt-0">
-    
-    <h1 class="text-3xl font-bold">Contact us</h1>
-    <h1 >(+251)936455867</h1>
-    <h1 >(+251)703808042</h1>
-    <h1 >Blog</h1>
-    <h1 >Help Center</h1>
-    <h1 >Login</h1>
-    <h1 >Privacy & policy</h1>
-    <h1 >Careers</h1>
-    <h1 >community</h1>
-  </div>
- 
-  <div>
-    
-    <h1 class="text-3xl font-bold">Social medias</h1>
-    <h1 >Instagram</h1>
-    <h1 >Twitter</h1>
-    <h1 >Pinterest</h1>
-    <h1 >Facebook</h1>
-    <h1 >LinkedIn</h1>
-  </div>
-  
+<footer class="w-full bg-gray-900 text-white py-16">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
 
-    
-  
+    <!-- Contact Section -->
+    <div class="space-y-6">
+      <h2 class="text-3xl font-bold flex justify-center md:justify-start items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.003 5.884l9.993 5.515a1 1 0 001.006 0l9.993-5.515A1 1 0 0021 4H3a1 1 0 00-.997 1.884z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 8.118l-9.993 5.515a1 1 0 01-1.006 0L2 8.118M21 12v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8" />
+        </svg>
+        Contact Us
+      </h2>
+      <p class="flex justify-center md:justify-start items-center gap-2 hover:text-green-400 cursor-pointer">
+        <i class="fas fa-phone-alt"></i> (+251) 936 455 867
+      </p>
+      <p class="flex justify-center md:justify-start items-center gap-2 hover:text-green-400 cursor-pointer">
+        <i class="fas fa-phone-alt"></i> (+251) 703 808 042
+      </p>
+      <ul class="space-y-2 mt-4">
+        <li class="hover:text-green-400 cursor-pointer transition duration-300">Blog</li>
+        <li class="hover:text-green-400 cursor-pointer transition duration-300">Help Center</li>
+        <li class="hover:text-green-400 cursor-pointer transition duration-300">Login</li>
+        <li class="hover:text-green-400 cursor-pointer transition duration-300">Privacy & Policy</li>
+        <li class="hover:text-green-400 cursor-pointer transition duration-300">Careers</li>
+        <li class="hover:text-green-400 cursor-pointer transition duration-300">Community</li>
+      </ul>
+    </div>
+
+    <!-- Social Media Section -->
+    <div class="space-y-6">
+      <h2 class="text-3xl font-bold flex justify-center md:justify-start items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2z"/></svg>
+        Follow Us
+      </h2>
+      <ul class="flex justify-center md:justify-start flex-wrap gap-4 mt-4">
+        <li class="flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-lg hover:bg-pink-500 transition duration-300 cursor-pointer">
+          <i class="fab fa-instagram"></i> Instagram
+        </li>
+        <li class="flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-lg hover:bg-blue-400 transition duration-300 cursor-pointer">
+          <i class="fab fa-twitter"></i> Twitter
+        </li>
+        <li class="flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-lg hover:bg-red-600 transition duration-300 cursor-pointer">
+          <i class="fab fa-pinterest"></i> Pinterest
+        </li>
+        <li class="flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-lg hover:bg-blue-600 transition duration-300 cursor-pointer">
+          <i class="fab fa-facebook"></i> Facebook
+        </li>
+        <li class="flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-lg hover:bg-blue-700 transition duration-300 cursor-pointer">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+<p class="text-center text-gray-400 mt-12 text-sm">
+  &copy; <span id="currentYear"></span> Hossana Bus. All Rights Reserved.
+</p>
+
+
 </footer>
-<p class=" w-screen bg-gray-950 text-white text-center grid h-32 flex flex-row  justify-center items-center">
-  © 2025 Adobe Inc. All rights reserved.</p>
+
+<!-- Font Awesome CDN -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
 
+<script>
+  // Get current year and insert into the span
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
 <!--coursel script-->
 <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-<script src="coursel.js"></script>
+<script src="./coursel.js"></script>
 
 
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="script.js"></script>
-<script src="map.js"></script>
+<script src="./script.js"></script>
+<script src="./map.js"></script>
 
 <!--date bvalidation-->
 

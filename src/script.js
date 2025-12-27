@@ -111,11 +111,11 @@ if(letter===''){
 const response=await fetch(`/suggestions?letter=${encodeURIComponent(letter)}`)
 const data=await response.json()
 
-if(data[0].exist===false){
+if(data.exist===false){
   container.textContent='No result found'
 }else{
 
-data.forEach((suggestion) => {
+data.message.forEach((suggestion) => {
   const li = document.createElement('li');
   const a = document.createElement('a');
   li.classList.add('border-b-[1px]', 'border-white');
